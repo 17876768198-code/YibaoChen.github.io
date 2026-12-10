@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yibao Chen — Marketing · Sales &amp; BD · Automotive</title>
+<meta name="description" content="Yibao Chen — marketing, sales and business development candidate. HKU MSc, SKKU BBA, internships at Hyundai, Meitu and Tencent.">
+<style>
+:root{
+  --bg:#060911; --bg2:#0B1120; --surface:#101A2E; --surface2:#162238;
+  --line:rgba(129,169,255,.14); --line2:rgba(129,169,255,.28);
+  --text:#EAF1FF; --muted:#93A2BD; --dim:#64748B;
+  --blue:#4F8CFF; --cyan:#35E0D0; --purple:#A970FF; --pink:#FF7AB6;
+  --r:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI","Noto Sans SC","Malgun Gothic",sans-serif;line-height:1.65;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1120px,100% - 48px);margin-inline:auto}
+
+/* animated background */
+.bg{position:fixed;inset:0;z-index:-2;overflow:hidden;background:radial-gradient(1200px 700px at 80% -10%,#12224A 0%,transparent 60%),radial-gradient(900px 600px at 0% 40%,#101A3A 0%,transparent 55%),var(--bg)}
+.bg::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(129,169,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(129,169,255,.045) 1px,transparent 1px);background-size:56px 56px;mask-image:linear-gradient(to bottom,#000,transparent 85%)}
+.orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:.28;animation:drift 18s ease-in-out infinite alternate}
+.orb.a{width:420px;height:420px;background:#2C6BFF;top:8%;right:8%}
+.orb.b{width:340px;height:340px;background:#17C8B8;bottom:12%;left:4%;animation-delay:-7s}
+.orb.c{width:300px;height:300px;background:#7C4DFF;top:48%;left:45%;animation-delay:-12s;opacity:.18}
+@keyframes drift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(60px,-50px,0) scale(1.18)}}
+
+/* progress + nav */
+.progress{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--blue),var(--cyan),var(--purple));z-index:50;box-shadow:0 0 12px var(--blue)}
+header{position:sticky;top:0;z-index:40;backdrop-filter:blur(18px);background:rgba(6,9,17,.72);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:66px}
+.logo{font-weight:800;font-size:17px;letter-spacing:-.5px;display:flex;align-items:center;gap:9px}
+.logo i{width:9px;height:9px;border-radius:3px;background:var(--cyan);box-shadow:0 0 14px var(--cyan);display:block;transform:rotate(45deg)}
+.menu{display:flex;gap:26px;font-size:12px;font-weight:600;letter-spacing:.6px;color:var(--muted)}
+.menu a{position:relative;transition:color .2s}
+.menu a::after{content:"";position:absolute;left:0;bottom:-6px;width:0;height:1px;background:var(--cyan);transition:width .25s}
+.menu a:hover{color:var(--text)}
+.menu a:hover::after{width:100%}
+.menu .hi{color:var(--cyan)}
+
+/* hero */
+.hero{position:relative;padding:90px 0 70px;display:grid;grid-template-columns:1.18fr .82fr;gap:48px;align-items:center;min-height:88vh}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--cyan);border:1px solid rgba(53,224,208,.3);background:rgba(53,224,208,.07);padding:7px 14px;border-radius:99px}
+.eyebrow b{width:6px;height:6px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan);animation:blink 1.8s infinite}
+@keyframes blink{50%{opacity:.3}}
+h1{margin:22px 0 6px;font-size:clamp(58px,9vw,112px);line-height:.92;letter-spacing:-5px;font-weight:800;font-family:"Arial Black","Helvetica Neue",system-ui,sans-serif}
+h1 .l{display:block;overflow:hidden}
+h1 .l span{display:block;animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+h1 .l:nth-child(2) span{animation-delay:.12s}
+h1 .stroke{color:transparent;-webkit-text-stroke:1.5px rgba(234,241,255,.55)}
+@keyframes rise{from{transform:translateY(110%);opacity:0}to{transform:none;opacity:1}}
+.role{margin:20px 0 14px;font-size:clamp(15px,2vw,19px);font-weight:600;background:linear-gradient(90deg,var(--blue),var(--cyan),var(--purple));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{max-width:520px;color:var(--muted);font-size:14px;margin:0 0 30px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{padding:13px 24px;border-radius:11px;font-size:13px;font-weight:700;letter-spacing:.2px;transition:.25s;display:inline-flex;align-items:center;gap:8px}
+.btn.p{background:linear-gradient(120deg,var(--blue),#6B5CFF);color:#fff;box-shadow:0 8px 28px rgba(79,140,255,.32)}
+.btn.p:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(79,140,255,.45)}
+.btn.s{border:1px solid var(--line2);color:var(--text);background:rgba(255,255,255,.03)}
+.btn.s:hover{border-color:var(--cyan);color:var(--cyan);transform:translateY(-3px)}
+.scroll{margin-top:52px;display:flex;align-items:center;gap:12px;font-size:10px;letter-spacing:2px;color:var(--dim);font-weight:700}
+.scroll i{width:1px;height:38px;background:linear-gradient(var(--cyan),transparent);display:block;animation:pull 1.6s infinite}
+@keyframes pull{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* photo stage */
+.stage{position:relative;display:grid;place-items:center;min-height:440px}
+.ring{position:absolute;border-radius:50%;border:1px dashed rgba(129,169,255,.28)}
+.ring.r1{width:360px;height:360px;animation:spin 34s linear infinite}
+.ring.r2{width:410px;height:410px;border-color:rgba(53,224,208,.16);animation:spin 48s linear reverse infinite}
+.ring.r1::before,.ring.r2::before{content:"";position:absolute;width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan);top:12%;left:14%}
+.ring.r2::before{background:var(--purple);box-shadow:0 0 12px var(--purple);top:auto;bottom:18%;left:auto;right:8%}
+@keyframes spin{to{transform:rotate(360deg)}}
+.glow{position:absolute;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(79,140,255,.35),transparent 68%);filter:blur(28px)}
+.card-photo{position:relative;width:236px;padding:11px 11px 16px;border-radius:22px;background:linear-gradient(150deg,rgba(255,255,255,.96),rgba(200,220,255,.9));box-shadow:0 26px 70px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.4),0 0 60px rgba(79,140,255,.28);transform:rotate(-3deg);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.card-photo:hover{transform:rotate(0) translateY(-10px) scale(1.03)}
+.card-photo img{display:block;width:100%;height:252px;object-fit:cover;object-position:center top;border-radius:14px;filter:saturate(.82) contrast(1.08)}
+.card-photo::after{content:"";position:absolute;inset:11px 11px auto;height:252px;border-radius:14px;background:linear-gradient(165deg,rgba(79,140,255,.26),transparent 58%);pointer-events:none;mix-blend-mode:multiply}
+.card-photo .cap{padding:12px 4px 0;color:#0B1A35}
+.card-photo .cap b{display:block;font-size:13px;font-weight:800;letter-spacing:.4px}
+.card-photo .cap small{font-size:9px;letter-spacing:1.4px;color:#46608C;font-weight:700}
+.float{position:absolute;padding:9px 13px;border-radius:10px;background:rgba(13,21,38,.9);border:1px solid var(--line2);font-size:10px;font-weight:700;letter-spacing:1px;backdrop-filter:blur(10px);animation:floaty 4s ease-in-out infinite}
+.float b{color:var(--cyan)}
+.float.f1{top:8%;right:2%}
+.float.f2{bottom:12%;left:-2%;animation-delay:-2s}
+@keyframes floaty{50%{transform:translateY(-12px)}}
+.watermark{position:absolute;bottom:-6px;left:0;font-size:clamp(70px,12vw,150px);font-weight:800;letter-spacing:-8px;color:transparent;-webkit-text-stroke:1px rgba(129,169,255,.09);pointer-events:none;white-space:nowrap;z-index:-1}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin:10px 0 40px}
+.stat{background:var(--bg2);padding:24px 20px;transition:.3s}
+.stat:hover{background:var(--surface)}
+.stat .n{font-size:34px;font-weight:800;letter-spacing:-2px;background:linear-gradient(120deg,var(--blue),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat .t{font-size:11px;color:var(--muted);margin-top:4px}
+
+/* sections */
+section.blk{padding:56px 0 14px}
+.head{display:flex;align-items:center;gap:16px;margin-bottom:30px}
+.head .num{font-family:ui-monospace,monospace;font-size:11px;color:var(--cyan);border:1px solid rgba(53,224,208,.3);border-radius:6px;padding:3px 7px}
+.head h2{font-size:27px;margin:0;letter-spacing:-.6px;font-weight:800}
+.head::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,var(--line2),transparent)}
+.about{display:grid;grid-template-columns:1.4fr .6fr;gap:40px;align-items:start}
+.about p{color:#B7C4DB;font-size:15px;margin:0 0 16px;max-width:700px}
+.about .quote{border-left:2px solid var(--cyan);padding:6px 0 6px 18px;color:var(--text);font-weight:600;font-size:16px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.tag{font-size:10px;letter-spacing:1px;font-weight:700;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:6px 12px;background:rgba(255,255,255,.02);transition:.2s}
+.tag:hover{border-color:var(--cyan);color:var(--cyan)}
+
+/* timeline */
+.tl{position:relative;padding-left:34px}
+.tl::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--cyan),var(--blue),var(--purple));opacity:.5}
+.job{position:relative;margin-bottom:18px;border:1px solid var(--line);background:linear-gradient(140deg,rgba(16,26,46,.9),rgba(11,17,32,.7));border-radius:var(--r);padding:22px 26px;transition:.3s;overflow:hidden}
+.job::before{content:"";position:absolute;left:-34px;top:26px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:3px solid var(--cyan);box-shadow:0 0 14px rgba(53,224,208,.7)}
+.job:hover{transform:translateX(6px);border-color:var(--line2);box-shadow:0 12px 40px rgba(0,0,0,.35)}
+.job .when{font-family:ui-monospace,monospace;font-size:10px;letter-spacing:1.2px;color:var(--cyan)}
+.job h3{margin:6px 0 10px;font-size:18px}
+.job h3 em{font-style:normal;color:var(--muted);font-size:13px;font-weight:400}
+.job ul{margin:0;padding-left:17px;color:#A9B7CE;font-size:13px}
+.job li{margin-bottom:6px}
+
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.card{position:relative;border:1px solid var(--line);border-radius:var(--r);padding:24px;background:linear-gradient(150deg,rgba(16,26,46,.95),rgba(9,14,26,.8));overflow:hidden;transition:.3s}
+.card::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--blue),var(--cyan),transparent)}
+.card:nth-child(even)::before{background:linear-gradient(90deg,var(--purple),var(--pink),transparent)}
+.card:hover{transform:translateY(-6px);border-color:var(--line2);box-shadow:0 18px 40px rgba(0,0,0,.4)}
+.card .when{font-size:10px;letter-spacing:1.2px;color:var(--cyan);font-family:ui-monospace,monospace}
+.card h3{margin:8px 0 4px;font-size:17px}
+.card .sub{color:var(--muted);font-size:12px;margin:0 0 14px}
+.card .course{font-size:11px;color:#8FA0BC;border-top:1px solid var(--line);padding-top:12px;margin:0}
+.strengths{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.s{border:1px solid var(--line);border-radius:14px;padding:20px 22px;background:rgba(255,255,255,.018);transition:.3s}
+.s:hover{background:rgba(79,140,255,.06);border-color:var(--line2)}
+.s .ic{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:12px;font-weight:800;margin-bottom:10px;background:rgba(79,140,255,.14);color:var(--blue)}
+.s:nth-child(2) .ic{background:rgba(53,224,208,.13);color:var(--cyan)}
+.s:nth-child(3) .ic{background:rgba(169,112,255,.14);color:var(--purple)}
+.s:nth-child(4) .ic{background:rgba(255,122,182,.13);color:var(--pink)}
+.s h3{margin:0 0 6px;font-size:14px}
+.s p{margin:0;font-size:12px;color:var(--muted)}
+
+/* contact */
+.contact{position:relative;margin-top:70px;padding:76px 0;text-align:center;border-top:1px solid var(--line);background:radial-gradient(700px 300px at 50% 100%,rgba(79,140,255,.18),transparent 70%)}
+.contact .k{font-size:11px;letter-spacing:3px;color:var(--cyan);font-weight:700}
+.contact h2{font-size:clamp(38px,7vw,68px);margin:14px 0 10px;letter-spacing:-3px;font-weight:800}
+.contact p{color:var(--muted);font-size:14px;margin:0 0 28px}
+.mail{display:inline-block;font-size:clamp(15px,2.4vw,22px);font-weight:700;padding:14px 30px;border:1px solid var(--line2);border-radius:14px;background:rgba(255,255,255,.03);transition:.3s;word-break:break-all}
+.mail:hover{border-color:var(--cyan);color:var(--cyan);box-shadow:0 0 40px rgba(53,224,208,.16)}
+footer{padding:24px;text-align:center;font-size:11px;color:var(--dim);border-top:1px solid var(--line)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.rv.on{opacity:1;transform:none}
+
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;padding-top:60px}
+  .stage{min-height:400px}
+  .about{grid-template-columns:1fr;gap:16px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .menu a:not(.hi){display:none}
+}
+@media(max-width:620px){
+  .wrap{width:min(100% - 32px,1120px)}
+  h1{letter-spacing:-3px}
+  .cards,.strengths{grid-template-columns:1fr}
+  .job{padding:18px}
+  .float.f1{right:0}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="bg"><div class="orb a"></div><div class="orb b"></div><div class="orb c"></div></div>
+<div class="progress" id="pg"></div>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top"><i></i> YIBAO CHEN</a>
+    <nav class="menu">
+      <a href="#about">About</a><a href="#exp">Experience</a><a href="#edu">Education</a><a href="#strength">Strengths</a><a class="hi" href="mailto:u3676417@connect.hku.hk">Let's talk ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <div>
+      <div class="eyebrow"><b></b> Available for 2026 roles</div>
+      <h1><span class="l"><span>YIBAO</span></span><span class="l"><span class="stroke">CHEN</span></span></h1>
+      <div class="role">Marketing · Sales &amp; business development · Automotive</div>
+      <p class="lede">From creator matrices to commercial negotiations — I turn culture, data and conversations into growth. MSc Marketing candidate at HKU, with hands-on work at Hyundai, Meitu and Tencent.</p>
+      <div class="btns">
+        <a class="btn p" href="#exp">Explore my work ↓</a>
+        <a class="btn s" href="mailto:u3676417@connect.hku.hk">Email me ↗</a>
+      </div>
+      <div class="scroll"><i></i> SCROLL TO EXPLORE</div>
+    </div>
+    <div class="stage">
+      <div class="glow"></div>
+      <div class="ring r1"></div><div class="ring r2"></div>
+      <div class="float f1">200+ <b>KOLs</b></div>
+      <div class="float f2">50+ <b>accounts</b></div>
+      <div class="card-photo">
+        <img src="photo.jpeg" alt="Portrait of Yibao Chen">
+        <div class="cap"><b>YIBAO CHEN</b><small>MARKETING / BD · SEOUL · HK</small></div>
+      </div>
+    </div>
+    <div class="watermark">CREATOR × COMMERCE</div>
+  </div>
+
+  <div class="wrap">
+    <div class="stats rv">
+      <div class="stat"><div class="n" data-n="200" data-s="+">0</div><div class="t">Korean KOL/KOC onboarded</div></div>
+      <div class="stat"><div class="n" data-n="300" data-s="+">0</div><div class="t">Review posts &amp; videos shipped</div></div>
+      <div class="stat"><div class="n" data-n="50" data-s="+">0</div><div class="t">Enterprise accounts on WeCom</div></div>
+      <div class="stat"><div class="n" data-n="6" data-s="">0</div><div class="t">Campus commercial deals</div></div>
+    </div>
+  </div>
+
+  <section class="blk wrap rv" id="about">
+    <div class="head"><span class="num">01</span><h2>About</h2></div>
+    <div class="about">
+      <div>
+        <p>I work across the full commercial loop: finding the right partners, shaping the pitch, executing on the ground, then reading the numbers to do it better next time.</p>
+        <p>My experience spans automotive event marketing and KOL activation at Hyundai, creator matrix operations at Meitu, and e-commerce business development at Tencent WXG. I am completing an MSc in Marketing at the University of Hong Kong, building on a BBA at Sungkyunkwan University.</p>
+        <div class="quote">"Comfortable with creators, confident with clients, and fluent in both Korean and English."</div>
+      </div>
+      <div>
+        <div class="tags">
+          <span class="tag">KOL OPERATIONS</span><span class="tag">BUSINESS DEVELOPMENT</span><span class="tag">AUTOMOTIVE</span>
+          <span class="tag">A/B TESTING</span><span class="tag">DATA ANALYSIS</span><span class="tag">LOCALIZATION</span>
+          <span class="tag">SEOUL</span><span class="tag">HONG KONG</span><span class="tag">TOPIK 5</span><span class="tag">IELTS 6.5</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="blk wrap rv" id="exp">
+    <div class="head"><span class="num">02</span><h2>Experience</h2></div>
+    <div class="tl">
+      <article class="job">
+        <div class="when">JUN 2025 — SEP 2025</div>
+        <h3>Tencent Holdings <em>· WXG · Business Development Intern</em></h3>
+        <ul>
+          <li>Supported 3 offline e-commerce salons in South China end to end — invitations, on-site experience and feedback capture — converting leads into partnership opportunities across 50+ key accounts.</li>
+          <li>Drove micro-merchant channel expansion to lift downloads and usage; backed BD with mid-to-large e-commerce and livestream accounts through tailored solutions, demos and commercial negotiations.</li>
+        </ul>
+      </article>
+      <article class="job">
+        <div class="when">JUN 2024 — OCT 2024</div>
+        <h3>Meitu, Inc. <em>· Korea · Korea KOL Operations Intern</em></h3>
+        <ul>
+          <li>Sourced and onboarded 200+ Korean KOL/KOC across Instagram, TikTok and YouTube with tiered strategies; deal-conversion rate up 20%. Shipped 300+ posts and videos, 50 past 100K views.</li>
+          <li>Tracked 5 Korean competitors weekly; delivered 2 localization insight reports and drove 15+ trend-aligned creative filters and AI assets, lifting related asset usage by 25%.</li>
+        </ul>
+      </article>
+      <article class="job">
+        <div class="when">JUL 2023 — NOV 2023</div>
+        <h3>Hyundai Motor Group <em>· Seoul · Marketing Intern</em></h3>
+        <ul>
+          <li>Hosted 50 Korean and international creators at a Seoul media test-drive event; guided 10+ through planning, shooting and review, with 10 assets each passing 100K views.</li>
+          <li>Ran Naver and Kakao A/B tests around pre-order incentives and selling points; turned impression, click and conversion data into readouts for regional teams.</li>
+        </ul>
+      </article>
+      <article class="job">
+        <div class="when">SEP 2022 — SEP 2025</div>
+        <h3>International Students Association <em>· Vice President</em></h3>
+        <ul>
+          <li>Designed and pitched B2B partnership proposals turning corporate needs into campus programs; delivered 6 commercial collaborations.</li>
+          <li>Coordinated the Samsung CSR volunteering program across corporates, university and non-profits to keep delivery on schedule.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="blk wrap rv" id="edu">
+    <div class="head"><span class="num">03</span><h2>Education</h2></div>
+    <div class="cards">
+      <div class="card">
+        <div class="when">AUG 2026 — JUN 2027</div>
+        <h3>The University of Hong Kong</h3>
+        <p class="sub">MSc in Marketing, HKU Business School · QS 11</p>
+        <p class="course">Product Management &amp; A/B Testing · Business Programming · Data Visualization &amp; Visual Analytics · Digital Marketing · AI for Business</p>
+      </div>
+      <div class="card">
+        <div class="when">AUG 2022 — JUN 2026</div>
+        <h3>Sungkyunkwan University</h3>
+        <p class="sub">BBA in Marketing, College of Business · Seoul, QS 88</p>
+        <p class="course">Business Korean &amp; English · Business Intelligence &amp; Analytics · Quantitative Methods · Big Data Management &amp; Mining · Market Research &amp; Forecasting</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="blk wrap rv" id="strength">
+    <div class="head"><span class="num">04</span><h2>Core strengths</h2></div>
+    <div class="strengths">
+      <div class="s"><div class="ic">01</div><h3>Languages</h3><p>Korean (TOPIK 5) and English (IELTS 6.5) — able to serve diverse international and premium clients.</p></div>
+      <div class="s"><div class="ic">02</div><h3>Sales follow-through</h3><p>Outreach to after-sales care: 50+ enterprise accounts on WeCom, 200+ partner negotiations at Meitu.</p></div>
+      <div class="s"><div class="ic">03</div><h3>Automotive base</h3><p>Hyundai test-drive events and customer reception; conversant with product talk tracks and buyer concerns.</p></div>
+      <div class="s"><div class="ic">04</div><h3>Data &amp; review</h3><p>Turns impression, click, conversion and lead-quality data into sharper follow-up strategy.</p></div>
+    </div>
+  </section>
+</main>
+
+<section class="contact">
+  <div class="wrap rv">
+    <div class="k">OPEN TO OPPORTUNITIES</div>
+    <h2>Let's build something.</h2>
+    <p>Marketing, sales &amp; business development roles — Seoul, Hong Kong or anywhere the work is interesting.</p>
+    <a class="mail" href="mailto:u3676417@connect.hku.hk">u3676417@connect.hku.hk ↗</a>
+  </div>
+</section>
+<footer>© <span id="yr"></span> Yibao Chen · Built with a little bit of code and a lot of coffee</footer>
+
+<script>
+document.getElementById('yr').textContent=new Date().getFullYear();
+window.addEventListener('scroll',function(){
+  var h=document.documentElement.scrollHeight-window.innerHeight;
+  document.getElementById('pg').style.width=(h>0?scrollY/h*100:0)+'%';
+},{passive:true});
+var io=new IntersectionObserver(function(es){
+  es.forEach(function(e){
+    if(!e.isIntersecting)return;
+    e.target.classList.add('on');
+    e.target.querySelectorAll('.n').forEach(function(el){
+      var end=+el.dataset.n,suf=el.dataset.s||'',t0=null;
+      function step(t){if(!t0)t0=t;var p=Math.min((t-t0)/1400,1);el.textContent=Math.round(end*(1-Math.pow(1-p,3)))+suf;if(p<1)requestAnimationFrame(step)}
+      requestAnimationFrame(step);
+    });
+    io.unobserve(e.target);
+  });
+},{threshold:.15});
+document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+</script>
+</body>
+</html>
